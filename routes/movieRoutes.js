@@ -1,11 +1,13 @@
 ﻿const express = require('express');
 const authMiddleware = require('../middleware/authMiddleware');
 const {
-  getAllMovies,
-  getMovieById,
-  createMovie,
-  updateMovie,
-  deleteMovie,
+    getAllMovies,
+    getMovieById,
+    createMovie,
+    updateMovie,
+    deleteMovie,
+    toggleFavorite, // ← AGREGAR
+    updateRating, // ← NUEVO
 } = require('../controllers/movieController');
 
 const router = express.Router();
@@ -15,10 +17,12 @@ const router = express.Router();
 router.use(authMiddleware);
 
 // Rutas CRUD protegidas:
-router.get('/', getAllMovies);      // GET /api/movies - Listar mis películas
-router.get('/:id', getMovieById);   // GET /api/movies/:id - Ver una película
-router.post('/', createMovie);      // POST /api/movies - Crear película
-router.put('/:id', updateMovie);    // PUT /api/movies/:id - Actualizar película
+router.get('/', getAllMovies); // GET /api/movies - Listar mis películas
+router.get('/:id', getMovieById); // GET /api/movies/:id - Ver una película
+router.post('/', createMovie); // POST /api/movies - Crear película
+router.put('/:id', updateMovie); // PUT /api/movies/:id - Actualizar película
 router.delete('/:id', deleteMovie); // DELETE /api/movies/:id - Eliminar película
+router.patch('/:id/favorite', toggleFavorite); // PATCH /api/movies/:id/favorite
+router.patch('/:id/rating', updateRating); // PATCH /api/movies/:id/rating - Actualizar rating
 
 module.exports = router;
