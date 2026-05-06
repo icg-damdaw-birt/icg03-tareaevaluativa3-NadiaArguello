@@ -126,6 +126,7 @@ exports.toggleFavorite = async(req, res) => {
 
         res.json(updatedMovie);
     } catch (error) {
+        console.error('ERROR REAL FAVORITE:', error);
         res.status(500).json({ error: 'Error al actualizar favorito' });
     }
 };

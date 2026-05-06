@@ -23,6 +23,6 @@ router.post('/', createMovie); // POST /api/movies - Crear película
 router.put('/:id', updateMovie); // PUT /api/movies/:id - Actualizar película
 router.delete('/:id', deleteMovie); // DELETE /api/movies/:id - Eliminar película
 router.patch('/:id/favorite', toggleFavorite); // PATCH /api/movies/:id/favorite
-router.patch('/:id/rating', updateRating); // PATCH /api/movies/:id/rating - Actualizar rating
+router.patch('/:id/rate', updateRating); // PATCH /api/movies/:id/rating - Actualizar rating
 
 module.exports = router;

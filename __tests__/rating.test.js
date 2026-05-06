@@ -18,7 +18,7 @@ jest.mock('../middleware/authMiddleware', () => {
 
 const app = require('../server');
 
-describe('PATCH /api/movies/:id/rating', () => {
+describe('PATCH /api/movies/:id/rate', () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -34,7 +34,7 @@ describe('PATCH /api/movies/:id/rating', () => {
         mockPrisma.movie.update.mockResolvedValue({...movie, rating: 4 });
 
         const res = await request(app)
-            .patch('/api/movies/movie-1/rating')
+            .patch('/api/movies/movie-1/rate')
             .set('Authorization', 'Bearer fake-token')
             .send({ rating: 4 });
 
@@ -44,7 +44,7 @@ describe('PATCH /api/movies/:id/rating', () => {
 
     it('devuelve 400 si rating es inválido', async() => {
         const res = await request(app)
-            .patch('/api/movies/movie-1/rating')
+            .patch('/api/movies/movie-1/rate')
             .set('Authorization', 'Bearer fake-token')
             .send({ rating: 6 });
 
@@ -55,7 +55,7 @@ describe('PATCH /api/movies/:id/rating', () => {
         mockPrisma.movie.findFirst.mockResolvedValue(null);
 
         const res = await request(app)
-            .patch('/api/movies/movie-1/rating')
+            .patch('/api/movies/movie-1/rate')
             .set('Authorization', 'Bearer fake-token')
             .send({ rating: 3 });
 
